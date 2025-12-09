@@ -1,0 +1,57 @@
+{% extends 'main/base.html' %}
+
+{% block content %}
+<div class="flex justify-center items-center min-h-[60vh] mb-20">
+    <div class="bg-gray-900 border border-gray-800 p-10 w-full max-w-md relative overflow-hidden group">
+        <div class="relative z-10">
+            <h2 class="text-3xl font-black text-center mb-8 uppercase tracking-widest text-white">Create Account</h2>
+            
+            <form class="space-y-6" method="POST">
+                {% csrf_token %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="p-4 border border-l-4 {% if message.tags == 'error' %}border-red-500 bg-red-500/10 text-red-500{% else %}border-green-500 bg-green-500/10 text-green-500{% endif %} text-sm font-bold uppercase tracking-wider">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                <!-- Removed Username field as model uses Email/Password matching views.py logic -->
+                
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-gray-500">Email Address</label>
+                    <div class="relative">
+                        <input type="email" name="email" required class="w-full bg-gray-950 border border-gray-700 rounded-none px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition-colors placeholder-gray-700 font-bold" placeholder="email@example.com">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-gray-500">Password</label>
+                    <div class="relative">
+                        <input type="password" name="password" required class="w-full bg-gray-950 border border-gray-700 rounded-none px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition-colors placeholder-gray-700 font-bold" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-widest mb-2 text-gray-500">Confirm Password</label>
+                    <div class="relative">
+                        <input type="password" name="confirm_password" required class="w-full bg-gray-950 border border-gray-700 rounded-none px-4 py-3 text-white focus:outline-none focus:border-pink-500 transition-colors placeholder-gray-700 font-bold" placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="flex items-center">
+                    <input type="checkbox" required class="form-checkbox text-pink-500 rounded-none bg-gray-950 border-gray-700 focus:ring-pink-500">
+                    <span class="ml-3 text-xs font-bold uppercase tracking-wider text-gray-400">I agree to the <a href="#" class="text-pink-500 hover:text-white transition-colors">Terms of Service</a></span>
+                </div>
+
+                <button type="submit" class="w-full bg-white text-black hover:bg-pink-500 hover:text-white font-black py-4 uppercase tracking-wider transition-all transform hover:-translate-y-1 shadow-lg shadow-white/5">
+                    Register
+                </button>
+            </form>
+
+            <div class="mt-8 text-center text-xs font-bold uppercase tracking-wider text-gray-500">
+                Already have an account? <a href="{% url 'login' %}" class="text-pink-500 hover:text-white transition-colors ml-1">Login Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
